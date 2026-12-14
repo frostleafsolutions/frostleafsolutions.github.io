@@ -1,0 +1,64 @@
+:root {
+  --bg: #070b12;
+  --panel: #0e1622;
+  --line: #1f2d40;
+  --ink: #e6eef2;
+  --dim: #93a7b4;
+  --ice: #8fd8ff;
+  --accent: #6ee7d6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at top, #10203a 0%, var(--bg) 60%) fixed;
+  color: var(--ink);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a { color: var(--ice); }
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+
+header.brand { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+header.brand img { width: 56px; height: 56px; }
+header.brand a { color: var(--ink); text-decoration: none; }
+header.brand .name { font-size: 22px; font-weight: 700; letter-spacing: 0.06em; }
+header.brand .tag { color: var(--dim); font-size: 14px; }
+
+h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: 0.02em; }
+h2 { font-size: 19px; margin: 32px 0 8px; color: var(--ice); }
+.muted { color: var(--dim); }
+
+.game {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  margin: 18px 0;
+}
+.game img.icon { width: 96px; height: 96px; border-radius: 22px; }
+.game h2 { margin: 0 0 4px; }
+.game p { margin: 6px 0 10px; }
+.game .hero { grid-column: 1 / -1; width: 100%; border-radius: 10px; display: block; }
+
+.links { display: flex; flex-wrap: wrap; gap: 8px; }
+.links a {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 12px;
+  text-decoration: none;
+  font-size: 14px;
+}
+.links a:hover { border-color: var(--ice); }
+
+footer { margin-top: 48px; color: var(--dim); font-size: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
+
+@media (max-width: 520px) {
+  .game { grid-template-columns: 64px 1fr; }
+  .game img.icon { width: 64px; height: 64px; border-radius: 15px; }
+}
